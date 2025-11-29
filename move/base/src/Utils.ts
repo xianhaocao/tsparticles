@@ -104,11 +104,26 @@ export function move(
             (gravityFactor * (gravityOptions.acceleration * delta.factor)) / (moveSpeedFactor * moveSpeed);
     }
 
+    // Apply gravity
+    if (gravityOptions?.enable) {
+        const gravityForce = gravityOptions.inverse ? -gravityOptions.acceleration : gravityOptions.acceleration;
+        particle.acceleration.y += gravityForce;
+    }
+
+    // Apply acceleration to velocity
+    particle.velocity.addTo(particle.acceleration);
+
+    // Apply friction
+    particle.velocity.multTo(particle.friction);
+
     const decay = particle.moveDecay;
 
     particle.velocity.multTo(decay);
 
     const velocity = particle.velocity.mult(moveSpeed);
+
+    // Reset acceleration for next frame
+    particle.acceleration.set(0, 0);
 
     if (
         gravityOptions?.enable &&

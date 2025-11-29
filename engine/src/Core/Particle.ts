@@ -373,9 +373,24 @@ export class Particle {
     unbreakable!: boolean;
 
     /**
+     * Gets particle current acceleration
+     */
+    acceleration!: Vector;
+
+    /**
      * Gets particle current velocity
      */
     velocity!: Vector;
+
+    /**
+     * Gets particle friction coefficient
+     */
+    friction!: number;
+
+    /**
+     * Gets particle restitution coefficient (elasticity)
+     */
+    restitution!: number;
 
     /**
      * Gets the particle Z-Index factor
@@ -601,7 +616,10 @@ export class Particle {
         /* animation - velocity for speed */
         this.initialVelocity = this._calculateVelocity();
         this.velocity = this.initialVelocity.copy();
+        this.acceleration = Vector.create(0, 0);
         this.moveDecay = decayOffset - getRangeValue(this.options.move.decay);
+        this.friction = 0.99;
+        this.restitution = 0.5;
 
         const particles = container.particles;
 
